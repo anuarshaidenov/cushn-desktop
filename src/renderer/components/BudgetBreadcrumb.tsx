@@ -17,25 +17,27 @@ type Props = {
   currentPageTitle: string;
 };
 
+const CurrentPageItem = (props: { title: string }) => (
+  <BreadcrumbItem className="min-w-0">
+    <BreadcrumbPage className="truncate">{props.title}</BreadcrumbPage>
+  </BreadcrumbItem>
+);
+
 const DefaultBudgetsBreadcrumb = (props: {
   currentPageTitle: string;
   listSearch: BudgetListSearch;
 }) => (
-  <Breadcrumb>
-    <BreadcrumbList>
-      <BreadcrumbItem>
+  <Breadcrumb className="min-w-0">
+    <BreadcrumbList className="flex-nowrap">
+      <BreadcrumbItem className="shrink-0">
         <BreadcrumbLink
           render={<Link to="/dashboard" search={props.listSearch} />}
         >
           Budgets
         </BreadcrumbLink>
       </BreadcrumbItem>
-      <BreadcrumbSeparator />
-      <BreadcrumbItem className="max-w-[100px] truncate md:max-w-[290px]">
-        <BreadcrumbPage className="truncate">
-          {props.currentPageTitle}
-        </BreadcrumbPage>
-      </BreadcrumbItem>
+      <BreadcrumbSeparator className="shrink-0" />
+      <CurrentPageItem title={props.currentPageTitle} />
     </BreadcrumbList>
   </Breadcrumb>
 );
@@ -82,16 +84,17 @@ const ViewBudgetBreadcrumb = (props: {
 
   if (viewData?.view) {
     return (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
+      <Breadcrumb className="min-w-0">
+        <BreadcrumbList className="flex-nowrap">
+          <BreadcrumbItem className="shrink-0">
             <BreadcrumbLink render={<Link to="/dashboard/views" />}>
               Views
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem className="max-w-[290px] truncate py-1.5">
+          <BreadcrumbSeparator className="shrink-0" />
+          <BreadcrumbItem className="max-w-[40%] min-w-0 shrink-0">
             <BreadcrumbLink
+              className="flex min-w-0"
               render={
                 <Link
                   to="/dashboard/views/$id"
@@ -100,38 +103,30 @@ const ViewBudgetBreadcrumb = (props: {
                 />
               }
             >
-              {viewData.view.title}
+              <span className="truncate">{viewData.view.title}</span>
             </BreadcrumbLink>
           </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem className="max-w-[290px] truncate">
-            <BreadcrumbPage className="truncate">
-              {currentPageTitle}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
+          <BreadcrumbSeparator className="shrink-0" />
+          <CurrentPageItem title={currentPageTitle} />
         </BreadcrumbList>
       </Breadcrumb>
     );
   }
 
   return (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
+    <Breadcrumb className="min-w-0">
+      <BreadcrumbList className="flex-nowrap">
+        <BreadcrumbItem className="shrink-0">
           <BreadcrumbLink render={<Link to="/dashboard/views" />}>
             Views
           </BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem className="flex min-h-6 items-center">
+        <BreadcrumbSeparator className="shrink-0" />
+        <BreadcrumbItem className="flex min-h-6 shrink-0 items-center">
           <Skeleton className="h-4 w-24" />
         </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem className="max-w-[290px] truncate">
-          <BreadcrumbPage className="truncate">
-            {currentPageTitle}
-          </BreadcrumbPage>
-        </BreadcrumbItem>
+        <BreadcrumbSeparator className="shrink-0" />
+        <CurrentPageItem title={currentPageTitle} />
       </BreadcrumbList>
     </Breadcrumb>
   );
