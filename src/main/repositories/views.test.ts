@@ -257,6 +257,43 @@ describe("views.toggleFavorite", () => {
   });
 });
 
+describe("views.setFavorite", () => {
+  it("sets the flag, and setting it again changes nothing", () => {
+    const viewId = views.create(handle.db, { title: "Trips" });
+
+    for (const isFavorite of [true, true, false, false]) {
+      expect(views.setFavorite(handle.db, { viewId, isFavorite })).toBe(isFavorite);
+      expect(getView(viewId)?.isFavorite).toBe(isFavorite);
+    }
+  });
+
+  it("at the cap, refuses a new favorite but accepts one that already is", () => {
+    insertViews(
+      Array.from({ length: MAX_FAVORITE_BUDGET_VIEWS }, (_, i) => ({
+        title: `Fav ${i}`,
+        isFavorite: true,
+      })),
+    );
+    const favorite = views.listFavorites(handle.db).views[0];
+    const extra = views.create(handle.db, { title: "Extra" });
+
+    expect(views.setFavorite(handle.db, { viewId: favorite.id, isFavorite: true })).toBe(true);
+    expectError(
+      () => views.setFavorite(handle.db, { viewId: extra, isFavorite: true }),
+      "BAD_REQUEST",
+      "You can favorite up to 20 views",
+    );
+  });
+
+  it("throws NOT_FOUND 'View not found' for a missing View", () => {
+    expectError(
+      () => views.setFavorite(handle.db, { viewId: missingId, isFavorite: false }),
+      "NOT_FOUND",
+      "View not found",
+    );
+  });
+});
+
 describe("views.delete", () => {
   it("removes the View and returns null", () => {
     const viewId = views.create(handle.db, { title: "Trips" });

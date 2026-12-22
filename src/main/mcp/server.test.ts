@@ -148,6 +148,9 @@ describe("tools/list", () => {
       "list_templates",
       "get_template",
       "list_views",
+      "create_view once views",
+      "update_view idempotent views",
+      "set_view_favorite idempotent views",
       "get_settings",
       "get_exchange_rates",
     ]);

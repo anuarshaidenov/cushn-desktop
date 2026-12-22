@@ -39,7 +39,7 @@ Cushn downloads new releases in the background. When one is ready, an Update but
 
 Open Settings, choose Agents, and switch on Claude or Codex. Cushn adds itself to that client as an MCP server named `cushn` and installs a `cushn` skill. Switching it off removes what Cushn added. Restart Claude Desktop after connecting so it loads the tools.
 
-A connected agent can list your budgets and expenses, log and edit expenses, create budgets, and archive or trash them. You can undo every change an agent makes, and no tool deletes anything for good.
+A connected agent can list your budgets and expenses, log and edit expenses, create budgets, sort them into views, and archive or trash them. You can undo every change an agent makes, and no tool deletes anything for good.
 
 Cushn doesn't need to be open. The agent's first request starts it in the background.
 
