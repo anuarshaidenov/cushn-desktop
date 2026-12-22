@@ -19,12 +19,12 @@ export const CUSHN_INSTRUCTIONS = [
   "Money is in major units of each budget's own currency (5000 means 5000 USD). Stored amounts " +
     "are never converted, and nothing is summed across currencies; get_exchange_rates converts " +
     "when needed.",
-  "Writes apply at once, with no confirmation, and every one can be undone: trash_budgets ↔ " +
+  "Writes apply at once, with no confirmation, and can be undone: trash_budgets ↔ " +
     "restore_budgets, archive_budgets ↔ unarchive_budgets, delete_expenses returns the removed " +
     "rows for restore_expenses, a created or duplicated budget or expense is undone by trashing " +
-    "or deleting it, and an update by setting the previous values. Nothing can be deleted for " +
-    "good, and only the user can delete labels and Views, in the app. Tell the user what you " +
-    "changed.",
+    "or deleting it, and an update by setting the previous values. Only the user can delete a " +
+    "label or View, in the app, so create one only when it's needed. Nothing can be deleted for " +
+    "good with these tools. Tell the user what you changed.",
 ].join("\n\n");
 
 export interface CushnMcpDependencies extends ToolContext {

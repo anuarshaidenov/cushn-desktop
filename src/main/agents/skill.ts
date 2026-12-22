@@ -26,10 +26,10 @@ The tools start Cushn in the background when it isn't running, so the user doesn
 
 - Look before you write: find budgets and expenses with the list and get tools, and use the ids they return.
 - Do what was asked and no more. Before a broad change (many expenses, several budgets), say what you're about to do.
-- Every change can be undone with the tools, so keep what a write returns until you're done: \`delete_expenses\` gives back the rows \`restore_expenses\` needs.
+- Every change can be undone with the tools, except a new label or View, which only the user can delete, in the app. Keep what a write returns until you're done: \`delete_expenses\` gives back the rows \`restore_expenses\` needs.
 - Changes show up in the app at once.
 
 ## Afterwards
 
-Tell the user what you changed: which budget, which expenses, the old and new values, and how to undo it. Offer to undo it yourself.
+Tell the user what you changed: which budget, which expenses, the old and new values, and how to undo it. Offer to undo it yourself when the tools can.
 `;
