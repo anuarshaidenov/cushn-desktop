@@ -5,7 +5,7 @@
  */
 export const CUSHN_SKILL = `---
 name: cushn
-description: Read and change the user's budgets and expenses in Cushn, their budgeting app on this computer, through the cushn MCP tools. Use when the user asks about their budgets, income, spending, expenses, allocations or categories, wants to log or fix an expense, plan, archive or trash a budget, or mentions Cushn.
+description: Read and change the user's budgets and expenses in Cushn, their budgeting app on this computer, through the cushn MCP tools. Use when the user asks about their budgets, income, spending, expenses, allocations or categories, wants to log or fix an expense, plan, archive or trash a budget, organize budgets into Views, or mentions Cushn.
 ---
 
 # Cushn
@@ -15,7 +15,7 @@ Cushn keeps the user's budgets on this computer. The \`cushn\` MCP server's tool
 ## When to use it
 
 - Questions about the user's own money in Cushn: what was spent, what's left in a category, which budget is over, how a month went.
-- Changes they ask for: log or correct expenses, create a budget from a template, archive or trash a budget, label it or move it to a View.
+- Changes they ask for: log or correct expenses, create a budget from a template, archive or trash a budget, label it, create or rename a View and move budgets into it.
 - Not for general money advice that needs none of their data, and not for other budgeting apps or spreadsheets.
 
 ## When Cushn isn't open

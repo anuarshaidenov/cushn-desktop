@@ -14,7 +14,7 @@ import { cushnTools } from "./tools";
 export const CUSHN_INSTRUCTIONS = [
   "Cushn is the user's local budgeting app. A budget plans one income in one currency, split " +
     "into allocations (from a template's percentage categories); expenses are filed under an " +
-    "allocation. Budgets are active, archived or in the trash.",
+    "allocation. Budgets are active, archived or in the trash. A View is a folder of budgets.",
   "Take ids from the list_* and get_* tools; never guess them.",
   "Money is in major units of each budget's own currency (5000 means 5000 USD). Stored amounts " +
     "are never converted, and nothing is summed across currencies; get_exchange_rates converts " +
@@ -23,7 +23,8 @@ export const CUSHN_INSTRUCTIONS = [
     "restore_budgets, archive_budgets ↔ unarchive_budgets, delete_expenses returns the removed " +
     "rows for restore_expenses, a created or duplicated budget or expense is undone by trashing " +
     "or deleting it, and an update by setting the previous values. Nothing can be deleted for " +
-    "good, and labels only by the user in the app. Tell the user what you changed.",
+    "good, and only the user can delete labels and Views, in the app. Tell the user what you " +
+    "changed.",
 ].join("\n\n");
 
 export interface CushnMcpDependencies extends ToolContext {

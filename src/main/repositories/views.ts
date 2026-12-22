@@ -7,7 +7,7 @@
 import { type SQL, count, desc, eq } from "drizzle-orm";
 import type { ArgsOf, MethodName, ResultOf } from "@shared/api";
 import { MAX_BUDGET_VIEW_DESCRIPTION_LENGTH, MAX_FAVORITE_BUDGET_VIEWS } from "@shared/constants";
-import type { BudgetView } from "@shared/domain";
+import type { BudgetView, Id } from "@shared/domain";
 import { CushnError } from "@shared/errors";
 import type { AppDatabase } from "../db";
 import { budgetViews } from "../db/schema";
@@ -102,9 +102,25 @@ export function toggleFavorite(
       .where(eq(budgetViews.id, viewId))
       .get();
     if (!view) throw viewNotFound();
+    return setFavorite(tx, { viewId, isFavorite: !view.isFavorite });
+  });
+}
 
-    const nextFavorite = !view.isFavorite;
-    if (nextFavorite) {
+/** Like `toggleFavorite`, but safe to repeat: a View that already has the flag stays as it is. */
+export function setFavorite(
+  db: AppDatabase,
+  { viewId, isFavorite }: { viewId: Id<"budgetViews">; isFavorite: boolean },
+): boolean {
+  return db.transaction((tx) => {
+    const view = tx
+      .select({ isFavorite: budgetViews.isFavorite })
+      .from(budgetViews)
+      .where(eq(budgetViews.id, viewId))
+      .get();
+    if (!view) throw viewNotFound();
+    if (view.isFavorite === isFavorite) return isFavorite;
+
+    if (isFavorite) {
       const favorites = tx
         .select({ n: count() })
         .from(budgetViews)
@@ -114,11 +130,8 @@ export function toggleFavorite(
         throw badRequest(`You can favorite up to ${MAX_FAVORITE_BUDGET_VIEWS} views`);
       }
     }
-    tx.update(budgetViews)
-      .set({ isFavorite: nextFavorite })
-      .where(eq(budgetViews.id, viewId))
-      .run();
-    return nextFavorite;
+    tx.update(budgetViews).set({ isFavorite }).where(eq(budgetViews.id, viewId)).run();
+    return isFavorite;
   });
 }
 
